@@ -48,8 +48,9 @@ gcc: 4.4.7+
 2. Access Http://localhost/index.php 
 3. Log into pinpoint-web and choose the right ApplicationList 
 
+![](https://github.com/naver/pinpoint-c-agent/blob/master/images/1.png)
 
-
+![](https://github.com/naver/pinpoint-c-agent/blob/master/images/2.png)
 
 
 
