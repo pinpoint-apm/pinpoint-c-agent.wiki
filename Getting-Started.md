@@ -49,10 +49,6 @@ gcc: 4.4.7+
 3. Log into pinpoint-web and choose the right ApplicationList 
 
 
-![default](https://media.oss.navercorp.com/user/3197/files/8f5e1738-90e3-11e8-9c4e-870ddb1719cb)
-
-![6f8576f0-90e2-11e8-990b-177c73e2cfe3](https://media.oss.navercorp.com/user/3197/files/b2672296-90e4-11e8-8e80-36f430bee4cb)
-
 
 
 
