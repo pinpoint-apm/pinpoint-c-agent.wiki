@@ -6,7 +6,7 @@ APACHE: 2.2.x 2.4.x
 PHP: php 5.4.x 5.5.x 5.6.x 7x
 OS: 64bit only
 Boost library： 1.6.3+
-Thirft：0.10.0+
+Thirft：0.11.0+
 gcc: 4.4.7+
 ```
 
