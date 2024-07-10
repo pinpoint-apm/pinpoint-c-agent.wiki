@@ -2,7 +2,11 @@
 Welcome to the pinpoint-c-agent wiki!
 
 ## Document
-Getting Started: https://github.com/naver/pinpoint-c-agent/wiki/Getting-Started
 
-PHP API: https://github.com/naver/pinpoint-c-agent/wiki/pinpoint-agent-php-api
+#### pinpoint-php api
 
+https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/functions.php
+
+#### pinpointpy api
+
+https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/plugins/PY/pinpointPy/pinpoint.py
