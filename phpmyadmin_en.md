@@ -87,7 +87,7 @@ https://github.com/pinpoint-apm/pinpoint-docker
 
 #### Install collector-agent
 
-docker run -itd -p 9999:9999  --env-file ./env.list ghcr.io/pinpoint-apm/pinpoint-c-agent/collector-agent:latest
+docker run -itd -p 10000:10000 --env-file ./env.list ghcr.io/pinpoint-apm/pinpoint-c-agent/collector-agent:latest
 
 ## Check your request on pinpoint-web
 
