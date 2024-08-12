@@ -18,14 +18,13 @@
 > 安装phpmyadmin 项目 `https://www.phpmyadmin.net/`。
 
 1. 安装 pinpoint_php 扩展
-2. Install pinpoint_php_ext
    1. `pecl install pinpoint_php` or `curl -sL https://github.com/pinpoint-apm/pinpoint-c-agent/releases/latest/download/install_pinpoint_php.sh | sh`
         > 假如安装失败了，请在issue上面共享你的环境信息给我们。
    2. 如果是 `windows` 直接下载 pinpoint.dll `https://pecl.php.net/package/pinpoint_php`
         ![ [windows_dll](https://pecl.php.net/package/pinpoint_php) ](images/windows_dll.png)
       - 如果不能访问 `pecl.php.net`, 试着从GitHub release 页面下载.
         ![[github release](https://github.com/pinpoint-apm/pinpoint-c-agent/releases)](images/github_windows_dll.png)
-3. 不要忘了在php.ini 启用 pinpoint_php
+2. 不要忘了在php.ini 启用 pinpoint_php
 
     > detail setting  https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/DOC/PHP/Readme.md#steps
     ```ini
@@ -36,37 +35,39 @@
     ...
     ```
 5. 加入 `pinpoint-php-aop` 依赖
+   
    `composer require -w pinpoint-apm/pinpoint-php-aop`
+
 6. 恭喜你，这是最后一步了。在项目里面的入口文件，启用pinpoint。
-    phpmyadmin: 
-```php
-<?php
-// www/html/index.php
-...
-require AUTOLOAD_FILE;
+    - phpmyadmin: 
+        ```php
+        <?php
+        // www/html/index.php
+        ...
+        require AUTOLOAD_FILE;
 
-class MyAdminRequestPlugin extends Pinpoint\Plugins\DefaultRequestPlugin
-{
-    public function __construct()
-    {
-        $blackUri = ['/favicon.ico'];
-        // if uri in blackUri, skips it 
-        if (!in_array($_SERVER['REQUEST_URI'], $blackUri)) {
-            parent::__construct();
+        class MyAdminRequestPlugin extends Pinpoint\Plugins\DefaultRequestPlugin
+        {
+            public function __construct()
+            {
+                $blackUri = ['/favicon.ico'];
+                // if uri in blackUri, skips it 
+                if (!in_array($_SERVER['REQUEST_URI'], $blackUri)) {
+                    parent::__construct();
+                }
+            }
+            public function __destruct()
+            {
+                // do nothing
+            }
         }
-    }
-    public function __destruct()
-    {
-        // do nothing
-    }
-}
-define('APPLICATION_NAME', 'cd.dev.test.php'); // your application name
-define('APPLICATION_ID', 'cd.dev.phpmyadmin');  // your application id
-define('PP_REQ_PLUGINS', MyAdminRequestPlugin::class);
-require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.php';
+        define('APPLICATION_NAME', 'cd.dev.test.php'); // your application name
+        define('APPLICATION_ID', 'cd.dev.phpmyadmin');  // your application id
+        define('PP_REQ_PLUGINS', MyAdminRequestPlugin::class);
+        require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.php';
 
-...
-```
+        ...
+        ```
 
 > 到此为止，客户端已经安装成功了。
 
@@ -89,7 +90,7 @@ https://github.com/pinpoint-apm/pinpoint-docker
 
 #### 安装 collector-agent
 
-docker run -itd -p 9999:9999  --env-file ./env.list ghcr.io/pinpoint-apm/pinpoint-c-agent/collector-agent:latest
+docker run -itd -p 10000:10000  --env-file ./env.list ghcr.io/pinpoint-apm/pinpoint-c-agent/collector-agent:latest
 
 ```env
 ## env.list dev-pinpoint 就是pinpoint collector 的地址
@@ -101,8 +102,9 @@ PP_COLLECTOR_AGENT_STAT_IP=dev-pinpoint
 PP_COLLECTOR_AGENT_STAT_PORT=9992
 ...
 ```
+详细文档： https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/DOC/collector-agent/readme.md
+
 ## 检查PHP项目的请求是否在pinpoint-web 上显示
-## Check your request on pinpoint-web
 
 ### 服务调用图
 
@@ -114,7 +116,6 @@ PP_COLLECTOR_AGENT_STAT_PORT=9992
 
 ## 怎样自定义插件
 
-I had skipped an important part, `pinpoint entry`. Here let me introduce it here,
 我跳过了一个重要的部分，`pinpoint 入口文件`。我在这里专门介绍它。
 
 > 什么是入口文件 ? 就是下面的代码块
@@ -143,7 +144,7 @@ require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.ph
 ```
 完整的例子参考 : https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/testapps/php_phpmyadmin/index.php#L38-L44
 
-2. 添加拦截自己定义的类或者其他内置函数  
+1. 添加拦截自己定义的类或者其他内置函数  
 
     1. 内置函数
         - 在监控函数被调用前，加载插件 

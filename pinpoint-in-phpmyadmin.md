@@ -100,6 +100,8 @@ PP_COLLECTOR_AGENT_STAT_PORT=9992
 ...
 ```
 
+Detail： https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/DOC/collector-agent/readme.md
+
 ## Check your request on pinpoint-web
 
 ### service call map
