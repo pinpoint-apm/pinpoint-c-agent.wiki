@@ -89,6 +89,17 @@ https://github.com/pinpoint-apm/pinpoint-docker
 
 docker run -itd -p 9999:9999  --env-file ./env.list ghcr.io/pinpoint-apm/pinpoint-c-agent/collector-agent:latest
 
+```env
+## env.list dev-pinpoint  address of pinpoint collector
+PP_COLLECTOR_AGENT_SPAN_IP=dev-pinpoint
+PP_COLLECTOR_AGENT_SPAN_PORT=9993
+PP_COLLECTOR_AGENT_AGENT_IP=dev-pinpoint
+PP_COLLECTOR_AGENT_AGENT_PORT=9991
+PP_COLLECTOR_AGENT_STAT_IP=dev-pinpoint
+PP_COLLECTOR_AGENT_STAT_PORT=9992
+...
+```
+
 ## Check your request on pinpoint-web
 
 ### service call map
@@ -139,7 +150,7 @@ A full example : https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/testa
             "built-in-function/method",$on_before_callback,$on_end_callback,$on_exception_callback
         )
         ```
-        > There are many example into https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/SysV2/
+        > There are many examples into https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/SysV2/
     2. User class  (must load by auto_loader)
         - Extends `\Pinpoint\Plugins\DefaultRequestPlugin` and override `joinedClassSet`
         - Append your `AspectClassHandle` instance 
@@ -154,5 +165,6 @@ A full example : https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/testa
                 return $cls;
             }
         ```
+        > There are many examples into https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/Yii2PerRequestPlugins.php，https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/DefaultRequestPlugin.php
 
 
