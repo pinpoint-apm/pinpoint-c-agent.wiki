@@ -1,4 +1,4 @@
-[English](pinpoint-in-phpmyadmin) | [中文](在phpmyadmin中使用pinpoint) | [한국어](phpmyadmin에서-pinpoint-c-agent-사용-방법)
+[English](pinpoint-in-phpmyadmin) | [中文](在phpmyadmin中使用pinpoint) | [한국어](phpmyadmin_kr.md)
 
 ## phpmyadmin에서 pinpoint-c-agent 사용 방법
 
@@ -9,22 +9,21 @@ PHP 프로젝트를 모니터링하는 경험을 공유하기 위해서입니다
 
 
 > 이 글에서 무엇을 얻을 수 있나요?
-
-
 1. pnphpmyadmin과 같은 PHP 프로젝트를 pinpoint로 모니터링하는 방법
 2. 플러그인을 커스터마이징하는 방법
+
 
 시작하기
 
 ### pinpoint php 클라이언트 설치
 
-> `https://www.phpmyadmin.net/`를 접근하여 phpmyadmin 프로젝트 설치 
+> `https://www.phpmyadmin.net/`에 접근하여 phpmyadmin 프로젝트 설치 
 
 1. pinpoint_php 확장 설치
 
-   1. `pecl install pinpoint_php` or `curl -sL https://github.com/pinpoint-apm/pinpoint-c-agent/releases/latest/download/install_pinpoint_php.sh | sh`
+   i. `pecl install pinpoint_php` or `curl -sL https://github.com/pinpoint-apm/pinpoint-c-agent/releases/latest/download/install_pinpoint_php.sh | sh`
         > 설치에 실패한 경우, 환경 정보를 issue에 공유해 주세요.
-   2.  windows에서는  `https://pecl.php.net/package/pinpoint_php`를 접근하여 pinpoint.dll을 직접 다운로드 
+   ii. windows에서는  `https://pecl.php.net/package/pinpoint_php`에 접근하여 pinpoint.dll을 직접 다운로드 
         ![ [windows_dll](https://pecl.php.net/package/pinpoint_php) ](images/windows_dll.png)
       - `pecl.php.net`에 접근할 수 없을 경우, GitHub release 페이지에서 다운로드를 시도해 보세요.
         ![[github release](https://github.com/pinpoint-apm/pinpoint-c-agent/releases)](images/github_windows_dll.png)
@@ -38,11 +37,11 @@ PHP 프로젝트를 모니터링하는 경험을 공유하기 위해서입니다
     pinpoint_php.DebugReport=true
     ...
     ```
-5. `pinpoint-php-aop` 디펜던시 추가
+3. `pinpoint-php-aop` 디펜던시 추가
    
    `composer require -w pinpoint-apm/pinpoint-php-aop`
 
-6. 축하합니다! 마지막 단계입니다. 프로젝트의 엔트리 파일에서 pinpoint를 활성화하세요.
+4. 축하합니다! 마지막 단계입니다. 프로젝트의 엔트리 파일에서 pinpoint를 활성화하세요.
     - phpmyadmin: 
         ```php
         <?php
@@ -152,9 +151,9 @@ require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.ph
 ```
 전체 예제는 여기를 참고하세요: https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/testapps/php_phpmyadmin/index.php#L38-L44
 
-1. 사용자 정의 클래스나 다른 내장 함수를 가로채기 추가
+2. 사용자 정의 클래스나 다른 내장 함수를 가로채기 추가
 
-    1. 내장 함수
+    i. 내장 함수
         - 함수가 호출되기 전에 플러그인 로드
         - 플러그인 코드 템플릿
         ```php
@@ -163,7 +162,7 @@ require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.ph
         )
         ```
         > 여기에 많은 예제가 있습니다 https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/SysV2/ 를 참고하세요.
-    2. 사용자 정의 클래스 (클래스 로더를 통해 로드되는 클래스 load by auto_loader 지원)
+    ii. 사용자 정의 클래스 (클래스 로더를 통해 로드되는 클래스 load by auto_loader 지원)
         - `\Pinpoint\Plugins\DefaultRequestPlugin`을 상속하고 `joinedClassSet`을 재정의
         - `AspectClassHandle` 클래스를 등록
         ```php
