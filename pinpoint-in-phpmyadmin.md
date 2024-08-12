@@ -1,4 +1,4 @@
-[English](pinpoint-in-phpmyadmin) | [中文](在phpmyadmin中使用pinpoint) | [한국어](phpmyadmin_kr.md)
+[English](pinpoint-in-phpmyadmin) | [中文](在phpmyadmin中使用pinpoint) | [한국어](phpmyadmin에서-pinpoint-c-agent-사용-방법)
 
 ## Use PINPOINT PHP in phpmyadmin 
 
