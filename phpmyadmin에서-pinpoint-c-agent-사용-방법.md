@@ -162,6 +162,7 @@ require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.ph
         )
         ```
         > 여기에 많은 예제가 있습니다 https://github.com/pinpoint-apm/pinpoint-php-aop/blob/dev/lib/Pinpoint/Plugins/SysV2/ 를 참고하세요.
+
     ii. 사용자 정의 클래스 (클래스 로더를 통해 로드되는 클래스 load by auto_loader 지원)
         - `\Pinpoint\Plugins\DefaultRequestPlugin`을 상속하고 `joinedClassSet`을 재정의
         - `AspectClassHandle` 클래스를 등록
