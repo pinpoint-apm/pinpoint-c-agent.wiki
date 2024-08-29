@@ -144,7 +144,7 @@ require_once __DIR__ . '/vendor/pinpoint-apm/pinpoint-php-aop/auto_pinpointed.ph
 ```
 完整的例子参考 : https://github.com/pinpoint-apm/pinpoint-c-agent/blob/dev/testapps/php_phpmyadmin/index.php#L38-L44
 
-1. 添加拦截自己定义的类或者其他内置函数  
+2. 添加拦截自己定义的类或者其他内置函数  
 
     1. 内置函数
         - 在监控函数被调用前，加载插件 
